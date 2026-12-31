@@ -79,6 +79,12 @@ def generate(seed: int = 42, end: pd.Timestamp | None = None):
             lam = mean * mult.get((disease, d["id"]), np.ones(T))
             k = 14.0
             cases = rng.negative_binomial(k, k / (k + np.maximum(lam, 1e-6)))
+            # Keep injected demo outbreaks visible in every season: add a population-based
+            # excess and remove random noise from those weeks.
+            boost = mult.get((disease, d["id"]))
+            if boost is not None:
+                excess = (boost - 1) * units * cfg["base"] * 2.0
+                cases = np.where(boost > 1, np.round(lam + excess), cases).astype(int)
             deaths = rng.binomial(cases, cfg["cfr"])
             rows.append(pd.DataFrame({
                 "week_start": weeks, "district_id": d["id"], "disease": disease,
