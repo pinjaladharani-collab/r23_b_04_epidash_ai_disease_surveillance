@@ -7,4 +7,4 @@ cd "$(dirname "$0")"
 API_PID=$!
 trap "kill $API_PID" EXIT
 sleep 3
-cd frontend && streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+cd frontend && streamlit run app.py --server.port 8501

@@ -4,8 +4,8 @@ Python project: **FastAPI** backend + **Streamlit** frontend (**Plotly** charts 
 It monitors disease counts, detects unusual rises, forecasts coming weeks, maps hotspots, plans hospital capacity,
 simulates interventions and answers questions through a grounded AI assistant.
 
-> **Demo data is synthetic.** On first start the backend generates weekly counts for 40 Indian districts and 6 diseases
-> (Dengue, Malaria, Cholera, Typhoid, Influenza, COVID-19) from 2022 to the last complete week, with a few outbreaks injected
+> **Demo data is synthetic.** On first start the backend generates weekly counts for 40 Indian districts and 9 diseases
+> (Dengue, Malaria, Cholera, Typhoid, Influenza, COVID-19, Acute Diarrhoeal Disease, Chikungunya, Acute Encephalitis Syndrome) from 2022 to the last complete week, with a few outbreaks injected
 > so the alerts have something to find. Replace it with real data on the **Data** page (CSV upload). Nothing here is
 > real surveillance data; it is not for operational public-health decisions without validation.
 
@@ -99,3 +99,6 @@ frontend/app.py     Streamlit entry; views/*  one file per page; api.py, i18n.py
 * The SEIR simulator is a simple compartmental model, not a calibrated forecast.
 * Credibility scores and misinformation flags are heuristics for triage, not verdicts.
 * Base papers: Kaur and Butt 2025 (Frontiers in AI, doi 10.3389/frai.2025.1645467) and ARIES 2026 (arXiv 2601.01831).
+
+## Real data
+`real_data/` holds the converters and CSVs built from public sources (EpiClim, Zenodo 14580510; covid19india, GitHub covid19india/data). Upload `real_data/epidash_real_upload_all_v2.csv` on the Data page with mode **replace**. These are historical (up to 2021-2022), sparse for the outbreak-based diseases, and not live. Typhoid and Influenza have no public district-level real data and stay empty unless you add your own.
